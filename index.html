@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Adder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    #wordBox {
+      padding: 8px;
+      width: 200px;
+    }
+    #addBtn {
+      padding: 8px 12px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+    ul {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+    li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Add Words</h2>
+  <input type="text" id="wordBox" placeholder="Type a word">
+  <button id="addBtn">Add</button>
+
+  <ul id="wordList"></ul>
+
+  <script>
+    const wordBox = document.getElementById("wordBox");
+    const addBtn = document.getElementById("addBtn");
+    const wordList = document.getElementById("wordList");
+
+    function addWord() {
+      const word = wordBox.value.trim();
+      if (word !== "") {
+        const li = document.createElement("li");
+        li.textContent = word;
+        wordList.appendChild(li);
+        wordBox.value = ""; 
+      }
+    }
+    addBtn.addEventListener("click", addWord);
+
+    wordBox.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        addWord();
+      }
+    });
+  </script>
+</body>
+</html>
